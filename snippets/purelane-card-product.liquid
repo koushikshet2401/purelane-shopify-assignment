@@ -24,15 +24,34 @@
           {%- endif -%}
         {%- endif -%}
 
-        {%- if card_product.featured_image != blank -%}
+        {%- liquid
+          assign is_dummy = false
+          if card_product.featured_image == blank or card_product.featured_image.src contains 'placeholder-images'
+            assign is_dummy = true
+            assign dummy_class = 'p-kitchen'
+            if card_product.handle contains 'laundry' or card_product.handle contains 'washing'
+              assign dummy_class = 'p-wm'
+            elsif card_product.handle contains 'tap'
+              assign dummy_class = 'p-tap'
+            elsif card_product.handle contains 'copper' or card_product.handle contains 'metal'
+              assign dummy_class = 'p-metal'
+            elsif card_product.handle contains 'coconut' or card_product.handle contains 'dish' or card_product.handle contains 'soap'
+              assign dummy_class = 'p-dish'
+            elsif card_product.handle contains 'toilet'
+              assign dummy_class = 'p-toilet'
+            endif
+          endif
+        -%}
+
+        {%- if is_dummy -%}
+          <span class="pimg {{ dummy_class }}" role="img" aria-label="{{ card_product.title | escape }}" style="height: 122px; display: block; margin: 0 auto;"></span>
+        {%- else -%}
           <img src="{{ card_product.featured_image | image_url: width: 300 }}"
                alt="{{ card_product.featured_image.alt | default: card_product.title | escape }}"
                loading="lazy"
                width="{{ card_product.featured_image.width }}"
                height="{{ card_product.featured_image.height }}"
-               style="height: 122px; width: auto; object-fit: contain;">
-        {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+               style="height: 122px; width: auto; max-width: 130px; object-fit: contain; margin: 0 auto; display: block;">
         {%- endif -%}
       </div>
       

@@ -126,10 +126,29 @@
                     endif
                   -%}
                   <div class="hp {{ position_class }}">
-                    {%- if prod.featured_image != blank -%}
-                      <img src="{{ prod.featured_image | image_url: width: 600 }}" alt="{{ prod.featured_image.alt | default: prod.title | escape }}" loading="lazy" width="{{ prod.featured_image.width }}" height="{{ prod.featured_image.height }}">
+                    {%- liquid
+                      assign is_dummy = false
+                      if prod.featured_image == blank or prod.featured_image.src contains 'placeholder-images'
+                        assign is_dummy = true
+                        assign dummy_class = 'p-kitchen'
+                        if prod.handle contains 'laundry' or prod.handle contains 'washing'
+                          assign dummy_class = 'p-wm'
+                        elsif prod.handle contains 'tap'
+                          assign dummy_class = 'p-tap'
+                        elsif prod.handle contains 'copper' or prod.handle contains 'metal'
+                          assign dummy_class = 'p-metal'
+                        elsif prod.handle contains 'coconut' or prod.handle contains 'dish' or prod.handle contains 'soap'
+                          assign dummy_class = 'p-dish'
+                        elsif prod.handle contains 'toilet'
+                          assign dummy_class = 'p-toilet'
+                        endif
+                      endif
+                    -%}
+
+                    {%- if is_dummy -%}
+                      <span class="pimg {{ dummy_class }}" role="img" aria-label="{{ prod.title | escape }}" style="height: 100%; display: block; width: 100%; max-width: 140px; margin: 0 auto; background-position: bottom center;"></span>
                     {%- else -%}
-                      {{ 'product-1' | placeholder_svg_tag }}
+                      <img src="{{ prod.featured_image | image_url: width: 600 }}" alt="{{ prod.featured_image.alt | default: prod.title | escape }}" loading="lazy" width="{{ prod.featured_image.width }}" height="{{ prod.featured_image.height }}" style="height: 100%; width: auto; max-width: 140px; object-fit: contain; margin: 0 auto; display: block;">
                     {%- endif -%}
                   </div>
                 {%- endfor -%}
