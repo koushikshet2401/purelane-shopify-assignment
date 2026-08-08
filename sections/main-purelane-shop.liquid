@@ -40,9 +40,13 @@
 
     <div class="shelf">
       {%- assign collection = section.settings.collection -%}
-      
+      {%- assign product_source = collections.all.products -%}
       {%- if collection != blank and collection.products_count > 0 -%}
-        {%- for product in collection.products limit: section.settings.products_to_show -%}
+        {%- assign product_source = collection.products -%}
+      {%- endif -%}
+      
+      {%- if product_source.size > 0 -%}
+        {%- for product in product_source limit: section.settings.products_to_show -%}
           {%- liquid
              assign badge_text = blank
              for tag in product.tags
