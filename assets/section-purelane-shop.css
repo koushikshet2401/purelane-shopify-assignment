@@ -1,0 +1,68 @@
+/* ---------- PURELANE SHOP GRID ---------- */
+.shelf{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.shelf{grid-template-columns:repeat(4,1fr)}}
+
+.card{padding:16px;display:flex;flex-direction:column;transition:.4s var(--ease); height: 100%;}
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover{transform:translateY(-5px)}
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+.card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.card .shot{height:150px;border-radius:14px;margin-bottom:14px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(236,230,247,.12),rgba(75,58,143,.2));border:1px solid rgba(236,230,247,.14)}
+.card .shot svg, .card .shot .placeholder-svg {height:122px;width:auto; max-width: 100%;}
+.card .pill{position:absolute;top:9px;left:9px;font-size:8.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:rgba(23,16,43,.6);border:1px solid rgba(240,160,60,.32);color:var(--accent);z-index:2;}
+
+.card h4{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--surface);line-height:1.2;margin-bottom:7px}
+
+.card .rate{font-size:11.5px;color:var(--paper-2);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.card .rate b{color:var(--accent);font-weight:700}
+
+.card .pr{margin-top:auto;display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.card .pr strong{font-family:'Outfit',sans-serif;font-size:18px;color:var(--surface);font-weight:700}
+.card .pr s{font-size:12px;color:var(--paper-3)}
+.card .pr em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+
+.card .btn{width:100%;justify-content:center;margin-top:auto; position: relative;}
+
+/* Dawn ajax cart loading spinner integration */
+.card .btn .loading-overlay__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+}
+.card .btn .spinner {
+  animation: rotator 1.4s linear infinite;
+  width: 100%;
+  height: 100%;
+}
+.card .btn .path {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  stroke: var(--surface);
+  animation: dash 1.4s ease-in-out infinite;
+}
+.card .btn[aria-busy="true"] span {
+  opacity: 0;
+}
+.card .btn[aria-busy="true"] .loading-overlay__spinner {
+  display: block;
+}
+.card .btn:not([aria-busy="true"]) .loading-overlay__spinner {
+  display: none;
+}
