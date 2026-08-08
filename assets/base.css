@@ -3614,18 +3614,18 @@ details-disclosure > details {
 /* ---------- PURELANE BASE ---------- */
 :root {
   --accent:#f0a03c;
-  --accent-2:#b2eb48;
-  --surface:#ece6f7;
-  --paper-2:rgba(236,230,247,.72);
-  --paper-3:rgba(236,230,247,.44);
-  --maxw:1260px;
-  --sec-y:clamp(80px,8vw,110px);
-  --r:28px;
-  --g-bg:linear-gradient(158deg,rgba(236,230,247,.10),transparent 65%);
-  --g-line:rgba(236,230,247,.20);
-  --g-shadow:0 24px 54px rgba(18,12,34,.30);
-  --g-inset:inset 0 1px 0 rgba(255,255,255,.18);
-  --ease:cubic-bezier(0.16,1,0.3,1);
+  --accent-2:#c9761d;
+  --surface:#faf7fd;
+  --paper-2:rgba(236,230,247,.74);
+  --paper-3:rgba(236,230,247,.52);
+  --maxw:1180px;
+  --sec-y:34px;
+  --r:26px;
+  --g-bg:linear-gradient(158deg,rgba(236,230,247,.15),rgba(75,58,143,.20) 58%,rgba(23,16,43,.28));
+  --g-line:rgba(236,230,247,.22);
+  --g-shadow:0 26px 74px rgba(18,12,34,.44);
+  --g-inset:inset 0 1px 0 rgba(255,255,255,.24);
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 
 .d1,.d2,.d3,.d4{font-family:'Outfit',system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.018em;font-weight:800;line-height:.87;color:var(--surface)}

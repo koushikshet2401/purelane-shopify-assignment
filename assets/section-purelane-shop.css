@@ -34,7 +34,7 @@
 .card .pr s{font-size:12px;color:var(--paper-3)}
 .card .pr em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
 
-.card .btn{width:100%;justify-content:center;margin-top:auto; position: relative;}
+.card .btn{width:100%;justify-content:center; position: relative;}
 
 /* Dawn ajax cart loading spinner integration */
 .card .btn .loading-overlay__spinner {

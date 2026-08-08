@@ -10,7 +10,7 @@
 .hero-grid{max-width:var(--maxw);margin:0 auto;padding:0 18px;width:100%;position:relative;z-index:2}
 .hero-copy{max-width:600px;position:relative;z-index:3}
 .hero h1{margin-bottom:20px;text-shadow:0 6px 40px rgba(2,20,19,.55)}
-.lime{color:var(--accent-2)}
+.lime{color:var(--accent)}
 .hero-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}
 
 /* product */

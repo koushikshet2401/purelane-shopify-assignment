@@ -38,7 +38,7 @@
       
       <h4>{{ card_product.title | escape }}</h4>
       
-      {% render 'rating-stars', rating_value: card_product.metafields.reviews.rating.value.rating, review_count: card_product.metafields.reviews.rating_count %}
+      {% render 'rating-stars', rating: card_product.metafields.reviews.rating.value.rating, count: card_product.metafields.reviews.rating_count %}
       
       {% render 'price', purelane_format: 'pr', product: card_product, price: card_product.price, compare_at_price: card_product.compare_at_price %}
     </a>
@@ -75,7 +75,7 @@
       {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
     </div>
     <h4>Example Product Title</h4>
-    {% render 'rating-stars', rating_value: 5, review_count: 12 %}
+    {% render 'rating-stars', rating: 5, count: 12 %}
     <div class="pr"><strong>$20.00</strong><s>$30.00</s><em>33% off</em></div>
     <button class="btn btn-ghost btn-sm" disabled>Add to cart</button>
   </article>
