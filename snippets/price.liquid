@@ -46,6 +46,13 @@
         <em>{{ discount_percent }}% off</em>
       {%- endif -%}
     </div>
+  {%- elsif purelane_format == 'tier' -%}
+    <div class="price">
+      {{ money_price }}
+      {%- if compare_at_price != null -%}
+        <s>{{ money_compare_at }}</s>
+      {%- endif -%}
+    </div>
   {%- elsif purelane_format == 'prow' -%}
     <div class="prow">
       <strong>{{ money_price }}</strong>
