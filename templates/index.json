@@ -72,10 +72,46 @@
         "heading": "Loved by 30,000 homes",
         "products_to_show": 4
       }
+    },
+    "purelane_combos": {
+      "type": "main-purelane-combos",
+      "blocks": {
+        "combo_1": {
+          "type": "combo",
+          "settings": {
+            "heading": "Kitchen essentials",
+            "description": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.",
+            "custom_badge": "Most popular"
+          }
+        },
+        "combo_2": {
+          "type": "combo",
+          "settings": {
+            "heading": "Laundry care bundle",
+            "description": "Includes: Laundry Detergent, Fabric Conditioner & Machine Cleaner Powder. Softer, fresher wash, all in one box."
+          }
+        },
+        "combo_3": {
+          "type": "combo",
+          "settings": {
+            "heading": "Complete home bundle",
+            "description": "Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner & Handwash. Our biggest saving box.",
+            "custom_badge": "Best value",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "combo_1",
+        "combo_2",
+        "combo_3"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main_hero",
-    "purelane_shop"
+    "purelane_shop",
+    "purelane_combos"
   ]
 }
