@@ -1,0 +1,502 @@
+{{ 'component-glass.css' | asset_url | stylesheet_tag }}
+{{ 'component-button.css' | asset_url | stylesheet_tag }}
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<hero-product-stage class="hero section-{{ section.id }}-padding" data-interval="{{ section.settings.autoplay_interval_ms }}" data-autoplay="{{ section.settings.enable_autoplay }}">
+  <div class="hero-grid">
+
+    {%- if section.settings.show_badge_rail -%}
+      <div class="badges glass-2" aria-label="Product promises">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'badge' -%}
+            {% render 'badge-item', icon: block.settings.icon, text: block.settings.text, class: '' %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="hero-copy">
+      <h1 class="d1 rv in">
+        {%- if section.settings.heading_line_1 != blank -%}
+          {{ section.settings.heading_line_1 }}<br>
+        {%- endif -%}
+        {%- if section.settings.heading_line_2 != blank -%}
+          {{ section.settings.heading_line_2 }}<br>
+        {%- endif -%}
+        {%- if section.settings.heading_line_3_accent != blank -%}
+          <span class="lime">{{ section.settings.heading_line_3_accent }}</span>
+        {%- endif -%}
+      </h1>
+      
+      <div class="rule rv rv-d1">
+        <i></i>
+        {% render 'icon', icon: 'leaf' %}
+        <i></i>
+      </div>
+      
+      {%- if section.settings.subheading != blank -%}
+        <p class="lede rv rv-d2">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+      
+      <div class="hero-cta rv rv-d3">
+        {%- if section.settings.primary_cta_label != blank -%}
+          <a class="btn btn-primary" href="{{ section.settings.primary_cta_link | default: '#' }}">
+            {{ section.settings.primary_cta_label }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_cta_label != blank -%}
+          <a class="btn btn-ghost" href="{{ section.settings.secondary_cta_link | default: '#' }}">{{ section.settings.secondary_cta_label }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_badge_rail -%}
+        <div class="badgestrip rv rv-d4">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'badge' -%}
+              <div class="glass-2">
+                {% render 'icon', icon: block.settings.icon %}
+                {{ block.settings.text }}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- assign offer_blocks = section.blocks | where: 'type', 'offer_state' -%}
+    {%- if offer_blocks.size > 0 -%}
+      <div class="hero-prod" id="heroProd">
+        <div class="hstage" id="hstage">
+          {%- for block in offer_blocks -%}
+            {%- liquid
+              assign products_count = block.settings.products.count | default: 0
+              assign block_products = block.settings.products
+              
+              if products_count == 0
+                continue
+              endif
+
+              assign hs_class = 'hs' | append: products_count
+              if products_count > 3
+                assign hs_class = 'hs3'
+              endif
+
+              assign is_first = forloop.first
+              assign total_price = 0
+              assign total_compare_at = 0
+              assign all_sold_out = true
+
+              for prod in block_products
+                if prod.available
+                  assign all_sold_out = false
+                endif
+                assign total_price = total_price | plus: prod.price
+                if prod.compare_at_price > prod.price
+                  assign total_compare_at = total_compare_at | plus: prod.compare_at_price
+                else
+                  assign total_compare_at = total_compare_at | plus: prod.price
+                endif
+              endfor
+            -%}
+            
+            {%- unless all_sold_out -%}
+              <div class="hslide {{ hs_class }}{% if is_first %} on{% endif %}" data-n="{{ forloop.index }}" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+                
+                {%- for prod in block_products limit: 3 -%}
+                  {%- liquid
+                    assign position_class = 'a d1'
+                    if forloop.index == 2
+                      assign position_class = 'b d2'
+                    elsif forloop.index == 3
+                      assign position_class = 'c d3'
+                    endif
+                  -%}
+                  <div class="hp {{ position_class }}">
+                    {%- if prod.featured_image != blank -%}
+                      <img src="{{ prod.featured_image | image_url: width: 600 }}" alt="{{ prod.featured_image.alt | default: prod.title | escape }}" loading="lazy" width="{{ prod.featured_image.width }}" height="{{ prod.featured_image.height }}">
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag }}
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+                
+                <div class="glass-2 ptag">
+                  {%- if block.settings.label != blank -%}
+                    <span class="lbl">{{ block.settings.label }}</span>
+                  {%- endif -%}
+                  
+                  {%- liquid
+                    assign final_price = block.settings.price_override | default: total_price
+                    assign compare_price = total_compare_at
+                  -%}
+                  
+                  {% render 'price', purelane_format: 'ptag', price: final_price, compare_at_price: compare_price %}
+                </div>
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if offer_blocks.size > 1 -%}
+          <div class="hdots" id="hdots">
+            {%- for block in offer_blocks -%}
+              {%- liquid
+                assign products_count = block.settings.products.count | default: 0
+                if products_count == 0
+                  continue
+                endif
+                assign all_sold_out = true
+                for prod in block.settings.products
+                  if prod.available
+                    assign all_sold_out = false
+                  endif
+                endfor
+              -%}
+              {%- unless all_sold_out -%}
+                <button type="button" class="{% if forloop.first %}on{% endif %}" aria-label="Show {{ products_count }} product{% if products_count != 1 %}s{% endif %}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" data-index="{{ forloop.index }}"></button>
+              {%- endunless -%}
+            {%- endfor -%}
+            <button type="button" class="hdots-pause" aria-label="Pause carousel" style="background: none; border: none; padding: 0; margin-left: 8px;">
+              {% render 'icon', icon: 'pause' %}
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</hero-product-stage>
+
+<script>
+  if (!customElements.get('hero-product-stage')) {
+    customElements.define('hero-product-stage', class extends HTMLElement {
+      constructor() {
+        super();
+        this.slides = this.querySelectorAll('.hslide');
+        this.dots = this.querySelectorAll('#hdots button[data-index]');
+        this.pauseBtn = this.querySelector('.hdots-pause');
+        this.interval = parseInt(this.dataset.interval) || 3800;
+        this.autoplayEnabled = this.dataset.autoplay === 'true';
+        this.currentIndex = 0;
+        this.timer = null;
+        this.isPaused = false;
+        
+        this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        
+        if (this.slides.length > 1) {
+          this.init();
+        }
+      }
+
+      init() {
+        this.dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => {
+            this.goTo(index);
+            this.startTimer();
+          });
+        });
+
+        if (this.pauseBtn) {
+          this.pauseBtn.addEventListener('click', () => {
+            this.isPaused = !this.isPaused;
+            if (this.isPaused) {
+              this.stopTimer();
+              this.pauseBtn.setAttribute('aria-label', 'Play carousel');
+            } else {
+              this.startTimer();
+              this.pauseBtn.setAttribute('aria-label', 'Pause carousel');
+            }
+          });
+        }
+
+        this.addEventListener('mouseenter', () => this.stopTimer());
+        this.addEventListener('mouseleave', () => {
+          if (!this.isPaused) this.startTimer();
+        });
+
+        // Setup Intersection Observer for pause when out of viewport
+        this.observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              if (!this.isPaused) this.startTimer();
+            } else {
+              this.stopTimer();
+            }
+          });
+        }, { threshold: 0.2 });
+        this.observer.observe(this);
+
+        // Theme Editor support
+        document.addEventListener('shopify:block:select', (event) => {
+          if (this.contains(event.target)) {
+            this.stopTimer();
+            const slide = this.querySelector(`[data-block-id="${event.detail.blockId}"]`);
+            if (slide) {
+              const index = Array.from(this.slides).indexOf(slide);
+              if (index > -1) this.goTo(index);
+            }
+          }
+        });
+        document.addEventListener('shopify:block:deselect', (event) => {
+          if (this.contains(event.target)) {
+            if (!this.isPaused) this.startTimer();
+          }
+        });
+
+        if (!this.prefersReducedMotion.matches && this.autoplayEnabled) {
+          this.startTimer();
+        }
+      }
+
+      goTo(index) {
+        if (index < 0 || index >= this.slides.length) return;
+        
+        this.slides[this.currentIndex].classList.remove('on');
+        if (this.dots[this.currentIndex]) {
+          this.dots[this.currentIndex].classList.remove('on');
+          this.dots[this.currentIndex].setAttribute('aria-current', 'false');
+        }
+
+        this.currentIndex = index;
+
+        this.slides[this.currentIndex].classList.add('on');
+        if (this.dots[this.currentIndex]) {
+          this.dots[this.currentIndex].classList.add('on');
+          this.dots[this.currentIndex].setAttribute('aria-current', 'true');
+        }
+      }
+
+      next() {
+        let nextIndex = this.currentIndex + 1;
+        if (nextIndex >= this.slides.length) {
+          nextIndex = 0;
+        }
+        this.goTo(nextIndex);
+      }
+
+      startTimer() {
+        this.stopTimer();
+        if (!this.prefersReducedMotion.matches && this.autoplayEnabled) {
+          this.timer = setInterval(() => this.next(), this.interval);
+        }
+      }
+
+      stopTimer() {
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+
+      disconnectedCallback() {
+        this.stopTimer();
+        if (this.observer) {
+          this.observer.disconnect();
+        }
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "Clean"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "That"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3_accent",
+      "label": "Heading Line 3 (Accent)",
+      "default": "Lasts"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary CTA Label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA Label",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge_rail",
+      "label": "Show Badge Rail",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval_ms",
+      "min": 2000,
+      "max": 8000,
+      "step": 100,
+      "unit": "ms",
+      "label": "Autoplay Interval",
+      "default": 3800
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon Name",
+          "default": "leaf"
+        },
+        {
+          "type": "html",
+          "id": "text",
+          "label": "Text",
+          "default": "Plant<br>powered"
+        }
+      ]
+    },
+    {
+      "type": "offer_state",
+      "name": "Offer State",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "limit": 3
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Single bottle"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text Override (Optional)",
+          "info": "Leave blank to auto-calculate savings"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "leaf",
+            "text": "Plant<br>powered"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "checkmark",
+            "text": "Safe for<br>kids & pets"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "star",
+            "text": "Zero harsh<br>chemicals"
+          }
+        },
+        {
+          "type": "offer_state",
+          "settings": {
+            "label": "Single bottle"
+          }
+        },
+        {
+          "type": "offer_state",
+          "settings": {
+            "label": "Any 2 products"
+          }
+        },
+        {
+          "type": "offer_state",
+          "settings": {
+            "label": "Any 3 products"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
