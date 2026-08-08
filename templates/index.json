@@ -107,11 +107,104 @@
         "combo_3"
       ],
       "settings": {}
+    },
+    "purelane_bundles": {
+      "type": "main-purelane-bundles",
+      "blocks": {
+        "bundle_1": {
+          "type": "bundle",
+          "settings": {
+            "bundle_name": "Starter",
+            "qty_number": 2,
+            "subtitle": "Flat ₹174 per product",
+            "benefits": "<ul><li>Pick any two products</li><li>Free shipping across India</li></ul>"
+          }
+        },
+        "bundle_2": {
+          "type": "bundle",
+          "settings": {
+            "bundle_name": "Most popular",
+            "qty_number": 3,
+            "subtitle": "Flat ₹166 per product",
+            "benefits": "<ul><li>Pick any three products</li><li>Covers kitchen and laundry</li><li>Free shipping across India</li></ul>",
+            "highlight": true
+          }
+        },
+        "bundle_3": {
+          "type": "bundle",
+          "settings": {
+            "bundle_name": "Whole home",
+            "qty_number": 5,
+            "subtitle": "Flat ₹160 per product",
+            "benefits": "<ul><li>Pick any five products</li><li>Every room in one order</li><li>Free shipping across India</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_1",
+        "bundle_2",
+        "bundle_3"
+      ],
+      "settings": {}
+    },
+    "purelane_reviews": {
+      "type": "main-purelane-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review"
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "title": "Best dishwash ever",
+            "quote": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "product_label": "Dishwash gel"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "title": "Great product, great packaging",
+            "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "product_label": "Liquid handwash"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "title": "Dog friendly",
+            "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "product_label": "Floor cleaner"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "title": "Sparkling taps again",
+            "quote": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "product_label": "Tap cleaner"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main_hero",
     "purelane_shop",
-    "purelane_combos"
+    "purelane_combos",
+    "purelane_bundles",
+    "purelane_reviews"
   ]
 }

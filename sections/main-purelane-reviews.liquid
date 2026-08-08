@@ -1,0 +1,246 @@
+{{ 'component-glass.css' | asset_url | stylesheet_tag }}
+{{ 'section-purelane-reviews.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section id="reviews-{{ section.id }}" class="sec revband section-{{ section.id }}-padding" data-scene="1">
+  <div class="wrap">
+    {%- if section.settings.kicker != blank or section.settings.rating_score != blank or section.settings.highlight_text != blank -%}
+      <div class="revhead rv">
+        {%- if section.settings.kicker != blank -%}
+          <span class="kicker">{{ section.settings.kicker | escape }}</span>
+        {%- endif -%}
+        
+        {%- if section.settings.rating_score != blank -%}
+          <span class="agg">
+            <span class="st" aria-hidden="true">
+              {%- for i in (1..section.settings.rating_stars) -%}&#9733;{%- endfor -%}
+            </span>
+            <b>{{ section.settings.rating_score | escape }}</b> {{ section.settings.rating_label | escape }}
+          </span>
+        {%- endif -%}
+        
+        {%- if section.settings.highlight_text != blank -%}
+          <span class="agg">{{ section.settings.highlight_text }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  
+  {%- if section.blocks.size > 0 -%}
+    <div class="revrail rv" aria-label="{{ 'sections.featured_collection.reviews_label' | t | default: 'Customer reviews' }}" tabindex="0">
+      <div class="revtrack">
+        {%- for i in (1..2) -%}
+          {%- for block in section.blocks -%}
+            <article class="glass-2 rcard" {% if i == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}>
+              {%- if block.settings.rating != blank -%}
+                <div class="st" aria-label="{{ block.settings.rating }} out of 5 stars">
+                  {%- for j in (1..block.settings.rating) -%}&#9733;{%- endfor -%}
+                </div>
+              {%- endif -%}
+              
+              {%- if block.settings.title != blank -%}
+                <h5>{{ block.settings.title | escape }}</h5>
+              {%- endif -%}
+              
+              {%- if block.settings.quote != blank -%}
+                <p>{{ block.settings.quote | escape }}</p>
+              {%- endif -%}
+              
+              {%- if block.settings.author != blank or block.settings.product_label != blank -%}
+                <div class="who">
+                  {%- if block.settings.verified -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                  {%- endif -%}
+                  {%- if block.settings.author != blank -%}
+                    <b>{{ block.settings.author | escape }}</b>
+                  {%- endif -%}
+                  {%- if block.settings.product_label != blank -%}
+                    <span>&middot; {{ block.settings.product_label | escape }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- else -%}
+    {%- if request.design_mode -%}
+      <div class="wrap">
+        <p style="padding: 20px; text-align: center; width: 100%; opacity:0.6;">Add a review block in the Theme Editor.</p>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Reviews Rail",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "That's what they said"
+    },
+    {
+      "type": "range",
+      "id": "rating_stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Header Rating Stars",
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Header Rating Score",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Header Rating Label",
+      "default": "from 8,000+ reviews"
+    },
+    {
+      "type": "richtext",
+      "id": "highlight_text",
+      "label": "Header Highlight Text",
+      "default": "<p>Loved by <strong>12 lakh+</strong> homes</p>"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 44
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Review Title",
+          "default": "Works like a charm"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review Quote",
+          "default": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name",
+          "default": "Anita"
+        },
+        {
+          "type": "text",
+          "id": "product_label",
+          "label": "Product Label",
+          "default": "Laundry detergent"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show Verified Checkmark",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews Rail",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Best dishwash ever",
+            "quote": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "product_label": "Dishwash gel"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Great product, great packaging",
+            "quote": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "product_label": "Liquid handwash"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Dog friendly",
+            "quote": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "product_label": "Floor cleaner"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Sparkling taps again",
+            "quote": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "product_label": "Tap cleaner"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
