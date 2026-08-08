@@ -116,7 +116,7 @@
           "settings": {
             "bundle_name": "Starter",
             "qty_number": 2,
-            "subtitle": "Flat ₹174 per product",
+            "subtitle": "Flat price per product",
             "benefits": "<ul><li>Pick any two products</li><li>Free shipping across India</li></ul>"
           }
         },
@@ -125,7 +125,7 @@
           "settings": {
             "bundle_name": "Most popular",
             "qty_number": 3,
-            "subtitle": "Flat ₹166 per product",
+            "subtitle": "Flat price per product",
             "benefits": "<ul><li>Pick any three products</li><li>Covers kitchen and laundry</li><li>Free shipping across India</li></ul>",
             "highlight": true
           }
@@ -135,7 +135,7 @@
           "settings": {
             "bundle_name": "Whole home",
             "qty_number": 5,
-            "subtitle": "Flat ₹160 per product",
+            "subtitle": "Flat price per product",
             "benefits": "<ul><li>Pick any five products</li><li>Every room in one order</li><li>Free shipping across India</li></ul>"
           }
         }
