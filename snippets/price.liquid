@@ -1,3 +1,78 @@
+{%- if purelane_format != blank -%}
+  {%- liquid
+    if price == blank
+      if product != blank
+        assign price = product.price | default: 0
+      else
+        assign price = 0
+      endif
+    endif
+    if compare_at_price == blank
+      if product != blank
+        assign compare_at_price = product.compare_at_price
+      else
+        assign compare_at_price = 0
+      endif
+    endif
+    
+    assign money_price = price | money
+    if settings.currency_code_enabled
+      assign money_price = price | money_with_currency
+    endif
+
+    if compare_at_price > price
+      assign money_compare_at = compare_at_price | money
+      if settings.currency_code_enabled
+        assign money_compare_at = compare_at_price | money_with_currency
+      endif
+
+      assign discount_amount = compare_at_price | minus: price
+      assign money_saved = discount_amount | money
+      if settings.currency_code_enabled
+        assign money_saved = discount_amount | money_with_currency
+      endif
+
+      assign discount_percent = discount_amount | times: 100.0 | divided_by: compare_at_price | round
+    else
+      assign compare_at_price = null
+    endif
+  -%}
+
+  {%- if purelane_format == 'pr' -%}
+    <div class="pr">
+      <strong>{{ money_price }}</strong>
+      {%- if compare_at_price != null -%}
+        <s>{{ money_compare_at }}</s>
+        <em>{{ discount_percent }}% off</em>
+      {%- endif -%}
+    </div>
+  {%- elsif purelane_format == 'prow' -%}
+    <div class="prow">
+      <strong>{{ money_price }}</strong>
+      {%- if compare_at_price != null -%}
+        <s>{{ money_compare_at }}</s>
+        <em>Save {{ money_saved }}</em>
+      {%- endif -%}
+    </div>
+  {%- elsif purelane_format == 'ptag' -%}
+    <div class="val">
+      <strong>{{ money_price }}</strong>
+      {%- if compare_at_price != null -%}
+        <s>{{ money_compare_at }}</s>
+      {%- endif -%}
+    </div>
+    {%- if compare_at_price != null -%}
+      <div class="cut">Save {{ money_saved }}</div>
+    {%- endif -%}
+  {%- elsif purelane_format == 'tier' -%}
+    <div class="price">
+      {{ money_price }}
+      {%- if compare_at_price != null -%}
+        <s>{{ money_compare_at }}</s>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- else -%}
 {% comment %}
   Renders a list of product's price (regular, sale)
 
@@ -123,3 +198,4 @@
     {%- endif -%}
   </div>
 {% endunless %}
+{%- endif -%}

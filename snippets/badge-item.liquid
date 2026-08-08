@@ -1,0 +1,17 @@
+{% comment %}
+  Renders an icon + label badge.
+  Accepts:
+  - icon: {String} The icon name
+  - text: {String} The text label, allows HTML for line breaks
+  - class: {String} Optional extra classes for the wrapper
+{% endcomment %}
+<div class="badge {% if class %}{{ class }}{% endif %}">
+  {%- if icon != blank -%}
+    <div class="icon">
+      {% render 'icon', icon: icon %}
+    </div>
+  {%- endif -%}
+  {%- if text != blank -%}
+    <div class="lbl">{{ text }}</div>
+  {%- endif -%}
+</div>

@@ -3610,3 +3610,48 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+/* ---------- PURELANE BASE ---------- */
+:root {
+  --accent:#f0a03c;
+  --accent-2:#b2eb48;
+  --surface:#ece6f7;
+  --paper-2:rgba(236,230,247,.72);
+  --paper-3:rgba(236,230,247,.44);
+  --maxw:1260px;
+  --sec-y:clamp(80px,8vw,110px);
+  --r:28px;
+  --g-bg:linear-gradient(158deg,rgba(236,230,247,.10),transparent 65%);
+  --g-line:rgba(236,230,247,.20);
+  --g-shadow:0 24px 54px rgba(18,12,34,.30);
+  --g-inset:inset 0 1px 0 rgba(255,255,255,.18);
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+
+.d1,.d2,.d3,.d4{font-family:'Outfit',system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.018em;font-weight:800;line-height:.87;color:var(--surface)}
+.d2{font-size:clamp(30px,4.6vw,54px);line-height:.94}
+.d3{font-size:clamp(21px,2.5vw,30px);line-height:1.04;font-weight:700;letter-spacing:-.01em}
+.d4{font-size:clamp(16px,1.6vw,19px);line-height:1.14;font-weight:700;letter-spacing:.005em}
+.lede{font-size:clamp(15px,1.35vw,17.5px);color:var(--paper-2);max-width:44ch}
+.body-s{font-size:14.5px;color:var(--paper-2);line-height:1.66}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-3)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+
+.rv{opacity:0;transform:translateY(30px);filter:blur(7px);transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.rv-d1{transition-delay:.09s}
+.rv-d2{transition-delay:.18s}
+.rv-d3{transition-delay:.27s}
+.rv-d4{transition-delay:.36s}
+.rv-d5{transition-delay:.45s}
+
+.rule{display:flex;align-items:center;gap:13px;margin:0 0 20px;max-width:270px}
+.rule i{height:1px;flex:1;background:linear-gradient(90deg,rgba(236,230,247,.44),transparent)}
+.rule svg{width:16px;height:16px;color:var(--accent);flex:0 0 auto}
+
+.sec{position:relative;padding:var(--sec-y) 0}
+.sec-pad{padding:clamp(26px,3.4vw,40px)}
+.panel-head{text-align:center;margin-bottom:26px}
+.panel-head .d2{margin-bottom:12px}
+.panel-head .rule{margin:0 auto;justify-content:center;max-width:240px}
+.panel-head .rule i:first-child{background:linear-gradient(90deg,transparent,rgba(236,230,247,.44))}

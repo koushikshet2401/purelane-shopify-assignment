@@ -1,0 +1,13 @@
+{% comment %}
+  Renders rating stars and review count
+  Accepts:
+  - rating: {Number} e.g. 4.8
+  - count: {Number} e.g. 237
+{% endcomment %}
+{%- if count != blank and count > 0 -%}
+  <div class="rate" aria-label="{{ rating }} out of 5 stars from {{ count }} reviews">
+    <span aria-hidden="true">&#9733; {{ rating }} &middot; {{ count }} reviews</span>
+  </div>
+{%- else -%}
+  <div class="rate rate--fallback" aria-hidden="true">New arrival</div>
+{%- endif -%}
